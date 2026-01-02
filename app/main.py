@@ -5,7 +5,22 @@ import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-app = FastAPI(title="FastText Language Detection API")
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(
+    title="FastText Language Detection API",
+    redirect_slashes=True
+)
+
+# Add CORS middleware to allow requests from any origin (e.g. your frontend)
+# This also handles OPTIONS preflight requests which often cause 405 errors
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Load model singleton on startup
 @app.on_event("startup")
