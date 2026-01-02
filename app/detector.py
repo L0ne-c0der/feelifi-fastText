@@ -14,13 +14,20 @@ class LanguageDetector:
                 cls._instance._initialized = False
             return cls._instance
 
-    def __init__(self, model_path: str = "lid.176.bin"):
-        if self._initialized:
+    def __init__(self, model_path: Optional[str] = None):
+        if getattr(self, "_initialized", False):
             return
-        
+
+        # If no path provided, try default relative path
+        if model_path is None:
+            model_path = "app/lid.176.bin"
+            if not os.path.exists(model_path):
+                model_path = "lid.176.bin"
+
         if not os.path.exists(model_path):
-            raise FileNotFoundError(f"FastText model not found at {model_path}")
-        
+            raise FileNotFoundError(f"FastText model not found. Checked: {model_path}. "
+                                  f"Current directory: {os.getcwd()}")
+
         self.model = fasttext.load_model(model_path)
         self._initialized = True
 

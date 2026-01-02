@@ -1,0 +1,6 @@
+lid.176.bin
+__pycache__/
+*.pyc
+.git/
+.env
+tests/
